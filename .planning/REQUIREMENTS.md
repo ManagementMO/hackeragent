@@ -1,7 +1,7 @@
 # Requirements: HackerAgent
 
 **Defined:** 2026-03-11
-**Core Value:** Autonomously produce and submit complete, competitive hackathon projects that win prizes — the entire pipeline from discovery to submission runs without human intervention.
+**Core Value:** Autonomously produce and submit complete, competitive hackathon projects that win prizes -- the entire pipeline from discovery to submission runs without human intervention.
 
 ## v1 Requirements
 
@@ -35,7 +35,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **CODE-01**: System generates complete, multi-file working projects from idea specs (frontend, backend, API integrations)
 - [ ] **CODE-02**: System uses scaffold/template-based approach extending working starters rather than blank-slate generation
-- [ ] **CODE-03**: System runs iterative build-test-fix loop (generate → build → test → feed errors back → repeat) until code passes
+- [ ] **CODE-03**: System runs iterative build-test-fix loop (generate -> build -> test -> feed errors back -> repeat) until code passes
 - [ ] **CODE-04**: System performs smoke tests on generated projects (start server, hit endpoints, verify basic functionality)
 - [ ] **CODE-05**: System integrates sponsor APIs with working authentication and actual API calls (not just mentions)
 - [ ] **CODE-06**: System applies professional UI polish (Tailwind/shadcn, responsive design, dark mode, animations)
@@ -47,7 +47,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **DEPL-01**: System auto-deploys projects to live hosting (Vercel for frontend, Railway for backends) with working URLs
 - [ ] **DEPL-02**: System creates public GitHub repositories with clean commit history and professional READMEs
 - [ ] **DEPL-03**: System injects environment variables and API keys securely at deploy time
-- [ ] **DEPL-04**: System manages deployment lifecycle (provision → live → judging → dormant → terminated)
+- [ ] **DEPL-04**: System manages deployment lifecycle (provision -> live -> judging -> dormant -> terminated)
 - [ ] **DEPL-05**: System enforces per-project cost ceilings and auto-sleeps deployments after judging period
 
 ### Demo & Media
@@ -75,7 +75,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Orchestration & Pipeline
 
-- [ ] **ORCH-01**: System manages full pipeline lifecycle per hackathon via database-driven state machine (discovered → submitted)
+- [ ] **ORCH-01**: System manages full pipeline lifecycle per hackathon via database-driven state machine (discovered -> submitted)
 - [ ] **ORCH-02**: System handles failures with retry logic, fallback strategies, and graceful degradation per pipeline
 - [ ] **ORCH-03**: System runs maximum parallel hackathon pipelines limited by configurable resource caps
 - [ ] **ORCH-04**: System persists all state transitions for crash recovery (resume from exact failure point)
@@ -118,7 +118,7 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Feature | Reason |
 |---------|--------|
-| In-person / on-site hackathons | Online only — no physical presence capability |
+| In-person / on-site hackathons | Online only -- no physical presence capability |
 | Manual human approval gates | Defeats autonomous operation; use automated quality gates instead |
 | Custom LLM fine-tuning | Prompt engineering with foundation models is sufficient; fine-tuning adds weeks of work for marginal gain |
 | Fake team member profiles | Devpost TOS violation, disqualification risk |
@@ -133,68 +133,68 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DISC-01 | — | Pending |
-| DISC-02 | — | Pending |
-| DISC-03 | — | Pending |
-| DISC-04 | — | Pending |
-| DISC-05 | — | Pending |
-| INTL-01 | — | Pending |
-| INTL-02 | — | Pending |
-| INTL-03 | — | Pending |
-| INTL-04 | — | Pending |
-| INTL-05 | — | Pending |
-| INTL-06 | — | Pending |
-| IDEA-01 | — | Pending |
-| IDEA-02 | — | Pending |
-| IDEA-03 | — | Pending |
-| IDEA-04 | — | Pending |
-| CODE-01 | — | Pending |
-| CODE-02 | — | Pending |
-| CODE-03 | — | Pending |
-| CODE-04 | — | Pending |
-| CODE-05 | — | Pending |
-| CODE-06 | — | Pending |
-| CODE-07 | — | Pending |
-| CODE-08 | — | Pending |
-| DEPL-01 | — | Pending |
-| DEPL-02 | — | Pending |
-| DEPL-03 | — | Pending |
-| DEPL-04 | — | Pending |
-| DEPL-05 | — | Pending |
-| DEMO-01 | — | Pending |
-| DEMO-02 | — | Pending |
-| DEMO-03 | — | Pending |
-| DEMO-04 | — | Pending |
-| DEMO-05 | — | Pending |
-| SUBM-01 | — | Pending |
-| SUBM-02 | — | Pending |
-| SUBM-03 | — | Pending |
-| SUBM-04 | — | Pending |
-| SUBM-05 | — | Pending |
-| SUBM-06 | — | Pending |
-| QUAL-01 | — | Pending |
-| QUAL-02 | — | Pending |
-| QUAL-03 | — | Pending |
-| ORCH-01 | — | Pending |
-| ORCH-02 | — | Pending |
-| ORCH-03 | — | Pending |
-| ORCH-04 | — | Pending |
-| ORCH-05 | — | Pending |
-| LLM-01 | — | Pending |
-| LLM-02 | — | Pending |
-| LLM-03 | — | Pending |
-| LLM-04 | — | Pending |
-| DASH-01 | — | Pending |
-| DASH-02 | — | Pending |
-| DASH-03 | — | Pending |
-| DASH-04 | — | Pending |
-| DASH-05 | — | Pending |
+| ORCH-01 | Phase 1: Foundation & Infrastructure | Pending |
+| ORCH-04 | Phase 1: Foundation & Infrastructure | Pending |
+| LLM-01 | Phase 1: Foundation & Infrastructure | Pending |
+| DISC-01 | Phase 2: Discovery Engine | Pending |
+| DISC-02 | Phase 2: Discovery Engine | Pending |
+| DISC-03 | Phase 2: Discovery Engine | Pending |
+| DISC-04 | Phase 2: Discovery Engine | Pending |
+| DISC-05 | Phase 2: Discovery Engine | Pending |
+| INTL-01 | Phase 3: Intelligence & Strategy | Pending |
+| INTL-02 | Phase 3: Intelligence & Strategy | Pending |
+| INTL-03 | Phase 3: Intelligence & Strategy | Pending |
+| INTL-04 | Phase 3: Intelligence & Strategy | Pending |
+| INTL-05 | Phase 3: Intelligence & Strategy | Pending |
+| INTL-06 | Phase 3: Intelligence & Strategy | Pending |
+| IDEA-01 | Phase 4: Ideation & Project Planning | Pending |
+| IDEA-02 | Phase 4: Ideation & Project Planning | Pending |
+| IDEA-03 | Phase 4: Ideation & Project Planning | Pending |
+| IDEA-04 | Phase 4: Ideation & Project Planning | Pending |
+| LLM-02 | Phase 4: Ideation & Project Planning | Pending |
+| CODE-01 | Phase 5: Code Generation Engine | Pending |
+| CODE-02 | Phase 5: Code Generation Engine | Pending |
+| CODE-03 | Phase 5: Code Generation Engine | Pending |
+| CODE-04 | Phase 5: Code Generation Engine | Pending |
+| CODE-05 | Phase 5: Code Generation Engine | Pending |
+| CODE-06 | Phase 5: Code Generation Engine | Pending |
+| CODE-07 | Phase 5: Code Generation Engine | Pending |
+| CODE-08 | Phase 5: Code Generation Engine | Pending |
+| DEPL-01 | Phase 6: Deployment Pipeline | Pending |
+| DEPL-02 | Phase 6: Deployment Pipeline | Pending |
+| DEPL-03 | Phase 6: Deployment Pipeline | Pending |
+| DEPL-04 | Phase 6: Deployment Pipeline | Pending |
+| DEPL-05 | Phase 6: Deployment Pipeline | Pending |
+| DEMO-01 | Phase 7: Demo & Media Production | Pending |
+| DEMO-02 | Phase 7: Demo & Media Production | Pending |
+| DEMO-03 | Phase 7: Demo & Media Production | Pending |
+| DEMO-04 | Phase 7: Demo & Media Production | Pending |
+| DEMO-05 | Phase 7: Demo & Media Production | Pending |
+| SUBM-01 | Phase 8: Submission & Quality Gates | Pending |
+| SUBM-02 | Phase 8: Submission & Quality Gates | Pending |
+| SUBM-03 | Phase 8: Submission & Quality Gates | Pending |
+| SUBM-04 | Phase 8: Submission & Quality Gates | Pending |
+| SUBM-05 | Phase 8: Submission & Quality Gates | Pending |
+| SUBM-06 | Phase 8: Submission & Quality Gates | Pending |
+| QUAL-01 | Phase 8: Submission & Quality Gates | Pending |
+| QUAL-02 | Phase 8: Submission & Quality Gates | Pending |
+| QUAL-03 | Phase 8: Submission & Quality Gates | Pending |
+| ORCH-02 | Phase 9: Pipeline Operations & Resilience | Pending |
+| ORCH-03 | Phase 9: Pipeline Operations & Resilience | Pending |
+| ORCH-05 | Phase 9: Pipeline Operations & Resilience | Pending |
+| LLM-03 | Phase 9: Pipeline Operations & Resilience | Pending |
+| LLM-04 | Phase 9: Pipeline Operations & Resilience | Pending |
+| DASH-01 | Phase 10: Dashboard & Monitoring | Pending |
+| DASH-02 | Phase 10: Dashboard & Monitoring | Pending |
+| DASH-03 | Phase 10: Dashboard & Monitoring | Pending |
+| DASH-04 | Phase 10: Dashboard & Monitoring | Pending |
+| DASH-05 | Phase 10: Dashboard & Monitoring | Pending |
 
 **Coverage:**
 - v1 requirements: 53 total
-- Mapped to phases: 0
-- Unmapped: 53 ⚠️
+- Mapped to phases: 53
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-11*
-*Last updated: 2026-03-11 after initial definition*
+*Last updated: 2026-03-11 after roadmap creation*
