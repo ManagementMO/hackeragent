@@ -1,5 +1,5 @@
 ---
-status: complete
+status: diagnosed
 phase: 02-discovery-engine
 source: [02-01-SUMMARY.md, 02-02-SUMMARY.md, 02-03-SUMMARY.md, 02-04-SUMMARY.md, 02-05-SUMMARY.md]
 started: 2026-03-12T19:00:00Z
@@ -57,6 +57,15 @@ skipped: 0
   reason: "User reported: Every hackathon fails Pydantic validation — themes field expects list[str] but metadata parser returns list[dict] like {'id': 6, 'name': 'Machine Learning/AI'}. Zero hackathons persisted despite 191 discovered."
   severity: blocker
   test: 4
-  artifacts: []
-  missing: []
+  root_cause: "orchestrator.py line 290 passes listing.get('themes', []) raw to ScrapedHackathon.themes (list[str]). Devpost API returns themes as dicts {'id': N, 'name': 'X'}, not strings. Unit tests mask this because fixtures never exercise this construction path. Additionally, metadata parser correctly extracts theme strings from HTML but orchestrator ignores metadata['themes'] entirely."
+  artifacts:
+    - path: "src/hackeragent/scraper/orchestrator.py"
+      issue: "Line 290: themes=listing.get('themes', []) passes raw dicts, no name extraction"
+    - path: "src/hackeragent/scraper/models.py"
+      issue: "Line 77: themes: list[str] has no field_validator to coerce dicts"
+    - path: "tests/test_scraper/fixtures/listing_response.json"
+      issue: "Contains theme dicts but tests never exercise ScrapedHackathon construction with them"
+  missing:
+    - "Extract theme['name'] from dicts before passing to ScrapedHackathon, or add field_validator coercion"
+    - "Update test fixtures/tests to exercise real API shape"
   debug_session: ""
