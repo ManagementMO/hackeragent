@@ -58,7 +58,7 @@ Plans:
 - [x] 02-02-PLAN.md — Devpost API client, Playwright browser manager, listing/detail scrapers, HTML parsers (prizes, sponsors, timeline, judging, metadata), snapshot storage (DISC-01, DISC-02, DISC-03)
 - [x] 02-03-PLAN.md — Upsert/dedup with changelog, canary verification, statistical validation, scrape orchestrator, APScheduler, FastAPI endpoints (DISC-01, DISC-04, DISC-05)
 - [x] 02-04-PLAN.md — Gap closure: fix parse_timeline call-signature bug, implement lead-time evaluation function (DISC-01, DISC-03)
-- [ ] 02-05-PLAN.md — UAT gap closure: fix Alembic ENUM idempotency and litellm circular import (DISC-01)
+- [x] 02-05-PLAN.md — UAT gap closure: fix Alembic ENUM idempotency and litellm circular import (DISC-01)
 
 ### Phase 3: Intelligence & Strategy
 **Goal**: The system analyzes hackathons to identify which ones to enter, which prizes to target, and what winning projects look like
@@ -208,7 +208,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Infrastructure | 4/4 | Complete | 2026-03-12 |
-| 2. Discovery Engine | 4/5 | Gap closure | - |
+| 2. Discovery Engine | 5/5 | Complete | 2026-03-12 |
 | 3. Intelligence & Strategy | 0/3 | Not started | - |
 | 4. Ideation & Project Planning | 0/3 | Not started | - |
 | 5. Code Generation Engine | 0/4 | Not started | - |

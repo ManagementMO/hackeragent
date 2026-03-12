@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 02-04-PLAN.md
-last_updated: "2026-03-12T18:10:36.674Z"
-last_activity: "2026-03-12 -- Completed Plan 02-04 (Gap closure: parse_timeline bug fix and lead-time evaluation)"
+stopped_at: Completed 02-05-PLAN.md
+last_updated: "2026-03-12T21:44:28Z"
+last_activity: "2026-03-12 -- Completed Plan 02-05 (UAT gap closure: idempotent ENUM migration + litellm lazy import)"
 progress:
   total_phases: 10
   completed_phases: 2
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 9
+  completed_plans: 9
   percent: 100
 ---
 
@@ -26,28 +26,28 @@ See: .planning/PROJECT.md (updated 2026-03-11)
 ## Current Position
 
 Phase: 2 of 10 (Discovery Engine) -- COMPLETE
-Plan: 4 of 4 in current phase
-Status: Phase 02 Complete (with gap closure)
-Last activity: 2026-03-12 -- Completed Plan 02-04 (Gap closure: parse_timeline bug fix and lead-time evaluation)
+Plan: 5 of 5 in current phase
+Status: Phase 02 Complete (all UAT gaps closed)
+Last activity: 2026-03-12 -- Completed Plan 02-05 (UAT gap closure: idempotent ENUM migration + litellm lazy import)
 
 Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
+- Total plans completed: 9
 - Average duration: 10min
-- Total execution time: 1.31 hours
+- Total execution time: 1.44 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation & Infrastructure | 4/4 | 40min | 10min |
-| 2. Discovery Engine | 4/4 | 38min | 9.5min |
+| 2. Discovery Engine | 5/5 | 46min | 9.2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-04 (4min), 02-01 (11min), 02-02 (10min), 02-03 (10min), 02-04 (7min)
+- Last 5 plans: 02-01 (11min), 02-02 (10min), 02-03 (10min), 02-04 (7min), 02-05 (8min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -57,6 +57,7 @@ Progress: [██████████] 100%
 | Phase 02 P02 | 10min | 2 tasks | 29 files |
 | Phase 02 P03 | 10min | 2 tasks | 14 files |
 | Phase 02 P04 | 7min | 2 tasks | 6 files |
+| Phase 02 P05 | 8min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -98,6 +99,8 @@ Recent decisions affecting current work:
 - [02-03]: POST /trigger uses FastAPI BackgroundTasks for fire-and-forget scrape execution
 - [02-04]: Thread json_ld through orchestrator rather than adding default parameter to parse_timeline
 - [02-04]: Return False (ineligible) when no submission_end event exists -- unknown deadlines treated as ineligible
+- [02-05]: Sentinel-based lazy import (acompletion = None + _ensure_litellm()) preserves test mock targets without changing any test code
+- [02-05]: Lazy __getattr__ in llm/__init__.py prevents eager litellm import chain from package-level imports
 
 ### Pending Todos
 
@@ -110,6 +113,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-12T18:04:22Z
-Stopped at: Completed 02-04-PLAN.md
-Resume file: .planning/phases/02-discovery-engine/02-04-SUMMARY.md
+Last session: 2026-03-12T21:44:28Z
+Stopped at: Completed 02-05-PLAN.md
+Resume file: .planning/phases/02-discovery-engine/02-05-SUMMARY.md
