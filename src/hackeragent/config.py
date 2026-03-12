@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     # Scraper
     scrape_interval_hours: int = 6
     snapshot_dir: str = "data/snapshots"
+    min_pipeline_lead_time_hours: int = 48
 
     # Application
     debug: bool = False

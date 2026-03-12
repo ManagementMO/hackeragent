@@ -8,6 +8,7 @@ scrape orchestration, and scheduling.
 
 from hackeragent.scraper.browser import BrowserManager
 from hackeragent.scraper.canary import CANARY_HACKATHONS, verify_canaries
+from hackeragent.scraper.deadline import get_submission_deadline, has_sufficient_lead_time
 from hackeragent.scraper.client import DevpostAPIClient
 from hackeragent.scraper.dedup import upsert_hackathon, upsert_related_records
 from hackeragent.scraper.detail_scraper import scrape_detail_page, scrape_hackathon_tabs
@@ -36,6 +37,8 @@ __all__ = [
     "ScrapedSponsor",
     "ScrapedTimelineEvent",
     "discover_hackathons",
+    "get_submission_deadline",
+    "has_sufficient_lead_time",
     "load_snapshot",
     "run_scrape",
     "save_snapshot",
