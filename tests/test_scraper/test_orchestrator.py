@@ -73,6 +73,10 @@ class TestRunScrape:
                 return_value=mock_tab_soups,
             ),
             patch(
+                "hackeragent.scraper.orchestrator.extract_json_ld",
+                return_value=None,
+            ),
+            patch(
                 "hackeragent.scraper.orchestrator.parse_prizes",
                 return_value=[],
             ),
@@ -180,6 +184,10 @@ class TestRunScrape:
             patch(
                 "hackeragent.scraper.orchestrator.scrape_hackathon_tabs",
                 side_effect=mock_scrape_tabs,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.extract_json_ld",
+                return_value=None,
             ),
             patch(
                 "hackeragent.scraper.orchestrator.parse_prizes",

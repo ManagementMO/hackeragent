@@ -32,6 +32,7 @@ from hackeragent.scraper.models import (
     ScrapedTimelineEvent,
 )
 from hackeragent.scraper.parsers import (
+    extract_json_ld,
     parse_judging_criteria,
     parse_metadata,
     parse_prizes,
@@ -268,9 +269,12 @@ async def _process_hackathon(
     rules_soup = tabs.get("rules")
     sponsors_soup = tabs.get("sponsors_prizes")
 
+    # Extract JSON-LD for timeline parsing (higher-quality date source)
+    json_ld = extract_json_ld(overview_soup) if overview_soup else None
+
     prizes = parse_prizes(sponsors_soup) if sponsors_soup else []
     sponsors = parse_sponsors(sponsors_soup) if sponsors_soup else []
-    timeline = parse_timeline(overview_soup) if overview_soup else []
+    timeline = parse_timeline(overview_soup, json_ld) if overview_soup else []
     judging = parse_judging_criteria(overview_soup) if overview_soup else []
     metadata = parse_metadata(overview_soup) if overview_soup else {}
 
