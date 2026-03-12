@@ -34,12 +34,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. The system can recover from a crash and resume a hackathon pipeline from its last recorded state without data loss
   3. An LLM prompt can be sent through the abstraction layer and receive a response, with the provider swappable via configuration without code changes
   4. Database migrations run cleanly on a fresh database and produce the complete schema
-**Plans**: 3 plans
+**Plans**: 4 plans
 
 Plans:
 - [x] 01-01-PLAN.md — Project bootstrap, Docker Compose, DB schema, models, migrations (ORCH-01)
-- [ ] 01-02-PLAN.md — LangGraph pipeline state machine with crash recovery (ORCH-04)
-- [ ] 01-03-PLAN.md — LLM abstraction layer with LiteLLM and FastAPI skeleton (LLM-01)
+- [x] 01-02-PLAN.md — LangGraph pipeline state machine with crash recovery (ORCH-04)
+- [x] 01-03-PLAN.md — LLM abstraction layer with LiteLLM and FastAPI skeleton (LLM-01)
+- [ ] 01-04-PLAN.md — Gap closure: fix ENUM casing mismatch and wire nodes to persist DB state (ORCH-01, ORCH-04)
 
 ### Phase 2: Discovery Engine
 **Goal**: The system continuously finds and catalogs online hackathons from Devpost with structured, validated metadata
@@ -204,7 +205,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Infrastructure | 2/3 | In Progress|  |
+| 1. Foundation & Infrastructure | 3/4 | In Progress|  |
 | 2. Discovery Engine | 0/3 | Not started | - |
 | 3. Intelligence & Strategy | 0/3 | Not started | - |
 | 4. Ideation & Project Planning | 0/3 | Not started | - |
