@@ -32,6 +32,10 @@ class Settings(BaseSettings):
     # LLM
     llm_default_model: str = "anthropic/claude-sonnet-4-20250514"
 
+    # Scraper
+    scrape_interval_hours: int = 6
+    snapshot_dir: str = "data/snapshots"
+
     # Application
     debug: bool = False
     log_format: str = "console"  # "json" for production, "console" for development
