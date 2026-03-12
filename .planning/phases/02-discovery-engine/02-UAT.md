@@ -1,9 +1,9 @@
 ---
-status: complete
+status: diagnosed
 phase: 02-discovery-engine
 source: [02-01-SUMMARY.md, 02-02-SUMMARY.md, 02-03-SUMMARY.md, 02-04-SUMMARY.md]
 started: 2026-03-12T18:10:00Z
-updated: 2026-03-12T18:35:00Z
+updated: 2026-03-12T18:45:00Z
 ---
 
 ## Current Test
@@ -59,8 +59,16 @@ skipped: 0
   reason: "User reported: alembic upgrade head fails with 'type pipeline_state already exists' because DB was populated by tests without Alembic version tracking. After running 'alembic stamp head', upgrade succeeds."
   severity: minor
   test: 1
-  artifacts: []
-  missing: []
+  root_cause: "Initial Alembic migration (f1b34fb8e4bf) uses postgresql.ENUM(..., name='pipeline_state') inside op.create_table() without checkfirst=True. When tests run first via Base.metadata.create_all(), the type already exists but alembic_version is empty, so upgrade tries to recreate it."
+  artifacts:
+    - path: "alembic/versions/f1b34fb8e4bf_initial_schema.py"
+      issue: "upgrade() creates pipeline_state enum unconditionally without IF NOT EXISTS guard"
+    - path: "src/hackeragent/db/models/hackathon.py"
+      issue: "ENUM(PipelineState, create_type=True) causes create_all to materialize type independently of Alembic"
+    - path: "tests/conftest.py"
+      issue: "setup_database fixture calls Base.metadata.create_all without stamping alembic_version"
+  missing:
+    - "Add checkfirst=True to enum creation in upgrade(): pipeline_state_enum.create(op.get_bind(), checkfirst=True)"
   debug_session: ""
 
 - truth: "All 245 tests pass with zero failures or errors"
@@ -68,6 +76,14 @@ skipped: 0
   reason: "User reported: 235 passed, 4 failed, 6 errors. All 10 failures are in tests/test_llm/test_service.py (Phase 1 LLM service) due to litellm circular import bug. All Phase 2 tests pass."
   severity: minor
   test: 2
-  artifacts: []
-  missing: []
+  root_cause: "litellm==1.82.1 has an internal circular import: litellm.__init__ -> litellm/llms/huggingface/embedding/handler.py -> litellm.utils (before litellm finishes init). Triggered because service.py has top-level 'from litellm import acompletion' and llm/__init__.py eagerly imports LLMService."
+  artifacts:
+    - path: "src/hackeragent/llm/service.py"
+      issue: "Top-level 'from litellm import acompletion' triggers circular import at module load time"
+    - path: "src/hackeragent/llm/__init__.py"
+      issue: "Eagerly imports LLMService, propagating the litellm import to any hackeragent.llm consumer"
+    - path: "pyproject.toml"
+      issue: "Pins litellm==1.82.1 which contains the circular import defect"
+  missing:
+    - "Update litellm to a version that fixes the circular import, OR defer the litellm import in service.py to inside method bodies"
   debug_session: ""
