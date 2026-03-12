@@ -17,9 +17,23 @@ added in Phase 9 (ORCH-02, LLM-03).
 
 from __future__ import annotations
 
-from litellm import acompletion
-
 from hackeragent.config import settings
+
+# Deferred import to avoid litellm circular import bug (litellm 1.82.1).
+# The top-level `from litellm import acompletion` triggers a circular import
+# through litellm's utils submodule at module-load time.  We keep a module-level
+# name so that existing test patches (`patch("hackeragent.llm.service.acompletion")`)
+# continue to work: when a test patches the name before calling the method,
+# _ensure_litellm() sees a non-None value and skips the real import.
+acompletion = None
+
+
+def _ensure_litellm():
+    """Lazily import acompletion from litellm on first use."""
+    global acompletion
+    if acompletion is None:
+        from litellm import acompletion as _acompletion
+        acompletion = _acompletion
 
 
 class LLMService:
@@ -66,6 +80,7 @@ class LLMService:
             litellm.exceptions.RateLimitError: Rate limit exceeded.
             litellm.exceptions.APIError: Other API errors.
         """
+        _ensure_litellm()
         response = await acompletion(
             model=model or self.default_model,
             messages=messages,
@@ -100,6 +115,7 @@ class LLMService:
             litellm.exceptions.RateLimitError: Rate limit exceeded.
             litellm.exceptions.APIError: Other API errors.
         """
+        _ensure_litellm()
         response = await acompletion(
             model=model or self.default_model,
             messages=messages,
