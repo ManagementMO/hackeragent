@@ -83,7 +83,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### LLM Integration
 
-- [ ] **LLM-01**: System supports multiple LLM providers (Claude, GPT, open-source) via unified abstraction layer
+- [x] **LLM-01**: System supports multiple LLM providers (Claude, GPT, open-source) via unified abstraction layer
 - [ ] **LLM-02**: System routes tasks to optimal models (cheap models for boilerplate, expensive for code gen/ideation)
 - [ ] **LLM-03**: System handles provider failover with automatic fallback chains
 - [ ] **LLM-04**: System tracks token usage and cost per provider per pipeline
@@ -135,7 +135,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | ORCH-01 | Phase 1: Foundation & Infrastructure | Complete |
 | ORCH-04 | Phase 1: Foundation & Infrastructure | Pending |
-| LLM-01 | Phase 1: Foundation & Infrastructure | Pending |
+| LLM-01 | Phase 1: Foundation & Infrastructure | Complete |
 | DISC-01 | Phase 2: Discovery Engine | Pending |
 | DISC-02 | Phase 2: Discovery Engine | Pending |
 | DISC-03 | Phase 2: Discovery Engine | Pending |
