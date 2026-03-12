@@ -1,8 +1,8 @@
-"""Minimal FastAPI application skeleton for HackerAgent.
+"""FastAPI application for HackerAgent.
 
-This module establishes the FastAPI app pattern that Phase 10 (Dashboard)
-will extend with real routes. Phase 1 provides only the health endpoint
-to confirm the application skeleton works.
+Includes the scraper API routes and APScheduler integration for
+periodic scraping. The scheduler starts with the application lifespan
+and shuts down gracefully on exit.
 """
 
 import logging
@@ -11,7 +11,9 @@ from typing import Any
 
 from fastapi import FastAPI
 
+from hackeragent.api.routes.scraper import router as scraper_router
 from hackeragent.config import settings
+from hackeragent.scraper.scheduler import setup_scheduler
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +27,20 @@ async def lifespan(app: FastAPI):
         settings.debug,
         settings.llm_default_model,
     )
+
+    # Start APScheduler for periodic scraping
+    scheduler = setup_scheduler()
+    scheduler.start()
+    logger.info(
+        "Scheduler started | interval=%dh",
+        settings.scrape_interval_hours,
+    )
+
     yield
+
+    # Shutdown scheduler
+    scheduler.shutdown(wait=False)
+    logger.info("Scheduler stopped")
     logger.info("HackerAgent shutting down")
 
 
@@ -35,6 +50,9 @@ app = FastAPI(
     description="Autonomous multi-agent system for hackathon project lifecycle",
     lifespan=lifespan,
 )
+
+# Include scraper routes
+app.include_router(scraper_router)
 
 
 @app.get("/health")
