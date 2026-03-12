@@ -12,7 +12,7 @@ HackerAgent moves from zero to fully autonomous hackathon submissions across ten
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation & Infrastructure** - Database schema, orchestrator state machine skeleton, and LLM abstraction layer
+- [x] **Phase 1: Foundation & Infrastructure** - Database schema, orchestrator state machine skeleton, and LLM abstraction layer
 - [ ] **Phase 2: Discovery Engine** - Devpost scraping, metadata extraction, deduplication, and schema validation
 - [ ] **Phase 3: Intelligence & Strategy** - Hackathon analysis, winning pattern detection, ROI scoring, and prize targeting
 - [ ] **Phase 4: Ideation & Project Planning** - Per-hackathon project idea generation, tech stack selection, and sponsor targeting
@@ -40,7 +40,7 @@ Plans:
 - [x] 01-01-PLAN.md — Project bootstrap, Docker Compose, DB schema, models, migrations (ORCH-01)
 - [x] 01-02-PLAN.md — LangGraph pipeline state machine with crash recovery (ORCH-04)
 - [x] 01-03-PLAN.md — LLM abstraction layer with LiteLLM and FastAPI skeleton (LLM-01)
-- [ ] 01-04-PLAN.md — Gap closure: fix ENUM casing mismatch and wire nodes to persist DB state (ORCH-01, ORCH-04)
+- [x] 01-04-PLAN.md — Gap closure: fix ENUM casing mismatch and wire nodes to persist DB state (ORCH-01, ORCH-04)
 
 ### Phase 2: Discovery Engine
 **Goal**: The system continuously finds and catalogs online hackathons from Devpost with structured, validated metadata
