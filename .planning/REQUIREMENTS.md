@@ -9,7 +9,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Discovery & Scraping
 
-- [ ] **DISC-01**: System continuously scrapes Devpost for open/upcoming online hackathons via headless browser
+- [x] **DISC-01**: System continuously scrapes Devpost for open/upcoming online hackathons via headless browser
 - [x] **DISC-02**: System extracts structured metadata from each hackathon (prizes, sponsors, deadlines, rules, judging criteria, required tech)
 - [x] **DISC-03**: System tracks hackathon deadlines in UTC and triggers pipeline stages with sufficient lead time
 - [x] **DISC-04**: System deduplicates hackathons and detects updates to previously scraped hackathons
@@ -136,7 +136,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ORCH-01 | Phase 1: Foundation & Infrastructure | Complete |
 | ORCH-04 | Phase 1: Foundation & Infrastructure | Complete |
 | LLM-01 | Phase 1: Foundation & Infrastructure | Complete |
-| DISC-01 | Phase 2: Discovery Engine | Pending |
+| DISC-01 | Phase 2: Discovery Engine | Complete |
 | DISC-02 | Phase 2: Discovery Engine | Complete |
 | DISC-03 | Phase 2: Discovery Engine | Complete |
 | DISC-04 | Phase 2: Discovery Engine | Complete |

@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-12T05:43:40Z"
-last_activity: "2026-03-12 -- Completed Plan 02-01 (Models & schema for discovery engine)"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-12T05:56:51Z"
+last_activity: "2026-03-12 -- Completed Plan 02-02 (Scraper core: API client, parsers, snapshots)"
 progress:
   total_phases: 10
   completed_phases: 1
   total_plans: 7
-  completed_plans: 5
-  percent: 71
+  completed_plans: 6
+  percent: 85
 ---
 
 # Project State
@@ -26,34 +26,35 @@ See: .planning/PROJECT.md (updated 2026-03-11)
 ## Current Position
 
 Phase: 2 of 10 (Discovery Engine)
-Plan: 1 of 3 in current phase
-Status: Plan 02-01 Complete
-Last activity: 2026-03-12 -- Completed Plan 02-01 (Models & schema for discovery engine)
+Plan: 2 of 3 in current phase
+Status: Plan 02-02 Complete
+Last activity: 2026-03-12 -- Completed Plan 02-02 (Scraper core: API client, parsers, snapshots)
 
-Progress: [███████░░░] 71%
+Progress: [████████░░] 85%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
+- Total plans completed: 6
 - Average duration: 10min
-- Total execution time: 0.85 hours
+- Total execution time: 1.02 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation & Infrastructure | 4/4 | 40min | 10min |
-| 2. Discovery Engine | 1/3 | 11min | 11min |
+| 2. Discovery Engine | 2/3 | 21min | 10.5min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (12min), 01-03 (9min), 01-04 (4min), 02-01 (11min)
+- Last 5 plans: 01-02 (12min), 01-03 (9min), 01-04 (4min), 02-01 (11min), 02-02 (10min)
 - Trend: Stable
 
 *Updated after each plan completion*
 | Phase 01 P02 | 10min | 2 tasks | 8 files |
 | Phase 01 P04 | 4min | 2 tasks | 3 files |
 | Phase 02 P01 | 11min | 2 tasks | 18 files |
+| Phase 02 P02 | 10min | 2 tasks | 29 files |
 
 ## Accumulated Context
 
@@ -85,6 +86,10 @@ Recent decisions affecting current work:
 - [02-01]: HackathonSponsor M2M join table with unique constraint for cross-hackathon sponsor dedup
 - [02-01]: JSONB for themes/changelog columns for flexible schema evolution
 - [02-01]: Manual Alembic migration -- test conftest creates schema before autogenerate can detect diff
+- [02-02]: python-dateutil for flexible date parsing (ISO 8601 with timezone offsets, fuzzy HTML date strings)
+- [02-02]: All parsers use DevpostSelectors constants -- zero hardcoded CSS strings in parser code
+- [02-02]: Parsers return empty lists on missing sections (never crash) with structlog warnings
+- [02-02]: JSON-LD as primary date source, HTML date sections as supplementary
 
 ### Pending Todos
 
@@ -97,6 +102,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-12T05:43:40Z
-Stopped at: Completed 02-01-PLAN.md
-Resume file: .planning/phases/02-discovery-engine/02-01-SUMMARY.md
+Last session: 2026-03-12T05:56:51Z
+Stopped at: Completed 02-02-PLAN.md
+Resume file: .planning/phases/02-discovery-engine/02-02-SUMMARY.md
