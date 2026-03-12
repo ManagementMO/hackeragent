@@ -78,7 +78,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **ORCH-01**: System manages full pipeline lifecycle per hackathon via database-driven state machine (discovered -> submitted)
 - [ ] **ORCH-02**: System handles failures with retry logic, fallback strategies, and graceful degradation per pipeline
 - [ ] **ORCH-03**: System runs maximum parallel hackathon pipelines limited by configurable resource caps
-- [ ] **ORCH-04**: System persists all state transitions for crash recovery (resume from exact failure point)
+- [x] **ORCH-04**: System persists all state transitions for crash recovery (resume from exact failure point)
 - [ ] **ORCH-05**: System enforces per-pipeline cost budgets and circuit breakers for LLM API calls
 
 ### LLM Integration
@@ -134,7 +134,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | ORCH-01 | Phase 1: Foundation & Infrastructure | Complete |
-| ORCH-04 | Phase 1: Foundation & Infrastructure | Pending |
+| ORCH-04 | Phase 1: Foundation & Infrastructure | Complete |
 | LLM-01 | Phase 1: Foundation & Infrastructure | Complete |
 | DISC-01 | Phase 2: Discovery Engine | Pending |
 | DISC-02 | Phase 2: Discovery Engine | Pending |
