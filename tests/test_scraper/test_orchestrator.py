@@ -1,7 +1,7 @@
 """Tests for scrape orchestrator pipeline."""
 
 from datetime import UTC, datetime
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, call, patch
 
 import pytest
 
@@ -263,6 +263,312 @@ class TestRunScrape:
         ):
             result = await run_scrape(trigger="test")
             assert result is None
+
+
+class TestParseTimelineJsonLdThreading:
+    """Tests for json_ld extraction being threaded into parse_timeline."""
+
+    @pytest.mark.asyncio
+    async def test_parse_timeline_receives_json_ld(
+        self, db_session, mock_listing_data, mock_tab_soups
+    ):
+        """parse_timeline must be called with BOTH overview_soup AND json_ld."""
+        mock_json_ld = {"@type": "Event", "startDate": "2026-01-01"}
+
+        with (
+            patch(
+                "hackeragent.scraper.orchestrator.DevpostAPIClient"
+            ) as mock_client_cls,
+            patch(
+                "hackeragent.scraper.orchestrator.BrowserManager"
+            ) as mock_browser_cls,
+            patch(
+                "hackeragent.scraper.orchestrator.discover_hackathons",
+                new_callable=AsyncMock,
+                return_value=mock_listing_data[:1],  # Single hackathon
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.scrape_hackathon_tabs",
+                new_callable=AsyncMock,
+                return_value=mock_tab_soups,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.extract_json_ld",
+                return_value=mock_json_ld,
+            ) as mock_extract,
+            patch(
+                "hackeragent.scraper.orchestrator.parse_prizes",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_sponsors",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_timeline",
+                return_value=[],
+            ) as mock_parse_timeline,
+            patch(
+                "hackeragent.scraper.orchestrator.parse_judging_criteria",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_metadata",
+                return_value={},
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.save_snapshot",
+                return_value="/tmp/snapshot.html",
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.verify_canaries",
+                return_value=(True, []),
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.validate_scrape_run",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._get_session",
+                return_value=_async_context_manager(db_session),
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._try_advisory_lock",
+                new_callable=AsyncMock,
+                return_value=True,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._release_advisory_lock",
+                new_callable=AsyncMock,
+            ),
+        ):
+            mock_client = AsyncMock()
+            mock_client_cls.return_value.__aenter__ = AsyncMock(
+                return_value=mock_client
+            )
+            mock_client_cls.return_value.__aexit__ = AsyncMock(return_value=False)
+
+            mock_page = AsyncMock()
+            mock_browser = AsyncMock()
+            mock_browser.new_page = AsyncMock(return_value=mock_page)
+            mock_browser_cls.return_value.__aenter__ = AsyncMock(
+                return_value=mock_browser
+            )
+            mock_browser_cls.return_value.__aexit__ = AsyncMock(return_value=False)
+
+            await run_scrape(trigger="test")
+
+            # extract_json_ld must be called with overview_soup
+            overview_soup = mock_tab_soups["overview"]
+            mock_extract.assert_called_once_with(overview_soup)
+
+            # parse_timeline must be called with BOTH soup and json_ld
+            mock_parse_timeline.assert_called_once_with(overview_soup, mock_json_ld)
+
+    @pytest.mark.asyncio
+    async def test_extract_json_ld_called_before_parse_timeline(
+        self, db_session, mock_listing_data, mock_tab_soups
+    ):
+        """extract_json_ld should be called on overview_soup before parse_timeline."""
+        call_order = []
+
+        def track_extract(*args, **kwargs):
+            call_order.append("extract_json_ld")
+            return None
+
+        def track_parse_timeline(*args, **kwargs):
+            call_order.append("parse_timeline")
+            return []
+
+        with (
+            patch(
+                "hackeragent.scraper.orchestrator.DevpostAPIClient"
+            ) as mock_client_cls,
+            patch(
+                "hackeragent.scraper.orchestrator.BrowserManager"
+            ) as mock_browser_cls,
+            patch(
+                "hackeragent.scraper.orchestrator.discover_hackathons",
+                new_callable=AsyncMock,
+                return_value=mock_listing_data[:1],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.scrape_hackathon_tabs",
+                new_callable=AsyncMock,
+                return_value=mock_tab_soups,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.extract_json_ld",
+                side_effect=track_extract,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_prizes",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_sponsors",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_timeline",
+                side_effect=track_parse_timeline,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_judging_criteria",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_metadata",
+                return_value={},
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.save_snapshot",
+                return_value="/tmp/snapshot.html",
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.verify_canaries",
+                return_value=(True, []),
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.validate_scrape_run",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._get_session",
+                return_value=_async_context_manager(db_session),
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._try_advisory_lock",
+                new_callable=AsyncMock,
+                return_value=True,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._release_advisory_lock",
+                new_callable=AsyncMock,
+            ),
+        ):
+            mock_client = AsyncMock()
+            mock_client_cls.return_value.__aenter__ = AsyncMock(
+                return_value=mock_client
+            )
+            mock_client_cls.return_value.__aexit__ = AsyncMock(return_value=False)
+
+            mock_page = AsyncMock()
+            mock_browser = AsyncMock()
+            mock_browser.new_page = AsyncMock(return_value=mock_page)
+            mock_browser_cls.return_value.__aenter__ = AsyncMock(
+                return_value=mock_browser
+            )
+            mock_browser_cls.return_value.__aexit__ = AsyncMock(return_value=False)
+
+            await run_scrape(trigger="test")
+
+            # extract_json_ld must come before parse_timeline
+            assert call_order == ["extract_json_ld", "parse_timeline"]
+
+    @pytest.mark.asyncio
+    async def test_no_calls_when_overview_soup_is_none(
+        self, db_session
+    ):
+        """When overview_soup is None, neither extract_json_ld nor parse_timeline should be called."""
+        listing_data = [
+            {
+                "url": "https://test-hack.devpost.com",
+                "title": "Test Hack",
+            },
+        ]
+
+        # Return None for overview tab
+        none_tab_soups = {
+            "overview": None,
+            "rules": None,
+            "sponsors_prizes": None,
+        }
+
+        with (
+            patch(
+                "hackeragent.scraper.orchestrator.DevpostAPIClient"
+            ) as mock_client_cls,
+            patch(
+                "hackeragent.scraper.orchestrator.BrowserManager"
+            ) as mock_browser_cls,
+            patch(
+                "hackeragent.scraper.orchestrator.discover_hackathons",
+                new_callable=AsyncMock,
+                return_value=listing_data,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.scrape_hackathon_tabs",
+                new_callable=AsyncMock,
+                return_value=none_tab_soups,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.extract_json_ld",
+            ) as mock_extract,
+            patch(
+                "hackeragent.scraper.orchestrator.parse_prizes",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_sponsors",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_timeline",
+            ) as mock_parse_timeline,
+            patch(
+                "hackeragent.scraper.orchestrator.parse_judging_criteria",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_metadata",
+                return_value={},
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.save_snapshot",
+                return_value="/tmp/snapshot.html",
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.verify_canaries",
+                return_value=(True, []),
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.validate_scrape_run",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._get_session",
+                return_value=_async_context_manager(db_session),
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._try_advisory_lock",
+                new_callable=AsyncMock,
+                return_value=True,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._release_advisory_lock",
+                new_callable=AsyncMock,
+            ),
+        ):
+            mock_client = AsyncMock()
+            mock_client_cls.return_value.__aenter__ = AsyncMock(
+                return_value=mock_client
+            )
+            mock_client_cls.return_value.__aexit__ = AsyncMock(return_value=False)
+
+            mock_page = AsyncMock()
+            mock_browser = AsyncMock()
+            mock_browser.new_page = AsyncMock(return_value=mock_page)
+            mock_browser_cls.return_value.__aenter__ = AsyncMock(
+                return_value=mock_browser
+            )
+            mock_browser_cls.return_value.__aexit__ = AsyncMock(return_value=False)
+
+            await run_scrape(trigger="test")
+
+            # Neither should be called when overview_soup is None
+            mock_extract.assert_not_called()
+            mock_parse_timeline.assert_not_called()
 
 
 class _AsyncContextManager:
