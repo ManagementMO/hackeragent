@@ -37,7 +37,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project bootstrap, Docker Compose, DB schema, models, migrations (ORCH-01)
+- [x] 01-01-PLAN.md — Project bootstrap, Docker Compose, DB schema, models, migrations (ORCH-01)
 - [ ] 01-02-PLAN.md — LangGraph pipeline state machine with crash recovery (ORCH-04)
 - [ ] 01-03-PLAN.md — LLM abstraction layer with LiteLLM and FastAPI skeleton (LLM-01)
 
@@ -204,7 +204,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Infrastructure | 0/3 | Planning complete | - |
+| 1. Foundation & Infrastructure | 1/3 | In Progress | - |
 | 2. Discovery Engine | 0/3 | Not started | - |
 | 3. Intelligence & Strategy | 0/3 | Not started | - |
 | 4. Ideation & Project Planning | 0/3 | Not started | - |
