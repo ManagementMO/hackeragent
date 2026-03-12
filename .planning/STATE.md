@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-stopped_at: Completed 02-03-PLAN.md
-last_updated: "2026-03-12T06:10:52Z"
-last_activity: "2026-03-12 -- Completed Plan 02-03 (Scrape pipeline orchestrator, scheduler, endpoints)"
+stopped_at: Completed 02-04-PLAN.md
+last_updated: "2026-03-12T18:04:22Z"
+last_activity: "2026-03-12 -- Completed Plan 02-04 (Gap closure: parse_timeline bug fix and lead-time evaluation)"
 progress:
   total_phases: 10
   completed_phases: 2
-  total_plans: 7
-  completed_plans: 7
+  total_plans: 8
+  completed_plans: 8
   percent: 100
 ---
 
@@ -26,28 +26,28 @@ See: .planning/PROJECT.md (updated 2026-03-11)
 ## Current Position
 
 Phase: 2 of 10 (Discovery Engine) -- COMPLETE
-Plan: 3 of 3 in current phase
-Status: Phase 02 Complete
-Last activity: 2026-03-12 -- Completed Plan 02-03 (Scrape pipeline orchestrator, scheduler, endpoints)
+Plan: 4 of 4 in current phase
+Status: Phase 02 Complete (with gap closure)
+Last activity: 2026-03-12 -- Completed Plan 02-04 (Gap closure: parse_timeline bug fix and lead-time evaluation)
 
 Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 10min
-- Total execution time: 1.19 hours
+- Total execution time: 1.31 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation & Infrastructure | 4/4 | 40min | 10min |
-| 2. Discovery Engine | 3/3 | 31min | 10.3min |
+| 2. Discovery Engine | 4/4 | 38min | 9.5min |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (9min), 01-04 (4min), 02-01 (11min), 02-02 (10min), 02-03 (10min)
+- Last 5 plans: 01-04 (4min), 02-01 (11min), 02-02 (10min), 02-03 (10min), 02-04 (7min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -56,6 +56,7 @@ Progress: [██████████] 100%
 | Phase 02 P01 | 11min | 2 tasks | 18 files |
 | Phase 02 P02 | 10min | 2 tasks | 29 files |
 | Phase 02 P03 | 10min | 2 tasks | 14 files |
+| Phase 02 P04 | 7min | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -95,6 +96,8 @@ Recent decisions affecting current work:
 - [02-03]: Canary hackathons check structural correctness not exact content values
 - [02-03]: APScheduler coroutine job directly in asyncio loop
 - [02-03]: POST /trigger uses FastAPI BackgroundTasks for fire-and-forget scrape execution
+- [02-04]: Thread json_ld through orchestrator rather than adding default parameter to parse_timeline
+- [02-04]: Return False (ineligible) when no submission_end event exists -- unknown deadlines treated as ineligible
 
 ### Pending Todos
 
@@ -107,6 +110,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-12T06:10:52Z
-Stopped at: Completed 02-03-PLAN.md
-Resume file: .planning/phases/02-discovery-engine/02-03-SUMMARY.md
+Last session: 2026-03-12T18:04:22Z
+Stopped at: Completed 02-04-PLAN.md
+Resume file: .planning/phases/02-discovery-engine/02-04-SUMMARY.md

@@ -13,7 +13,7 @@ HackerAgent moves from zero to fully autonomous hackathon submissions across ten
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Infrastructure** - Database schema, orchestrator state machine skeleton, and LLM abstraction layer
-- [ ] **Phase 2: Discovery Engine** - Devpost scraping, metadata extraction, deduplication, and schema validation
+- [x] **Phase 2: Discovery Engine** - Devpost scraping, metadata extraction, deduplication, and schema validation
 - [ ] **Phase 3: Intelligence & Strategy** - Hackathon analysis, winning pattern detection, ROI scoring, and prize targeting
 - [ ] **Phase 4: Ideation & Project Planning** - Per-hackathon project idea generation, tech stack selection, and sponsor targeting
 - [ ] **Phase 5: Code Generation Engine** - Scaffold-based code generation with iterative build-test-fix validation loop
@@ -54,10 +54,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Dependencies, Pydantic validation models, DB schema extension (Prize, Sponsor, Timeline, Judging, ScrapeRun), Alembic migration (DISC-02, DISC-03, DISC-04, DISC-05)
-- [ ] 02-02-PLAN.md — Devpost API client, Playwright browser manager, listing/detail scrapers, HTML parsers (prizes, sponsors, timeline, judging, metadata), snapshot storage (DISC-01, DISC-02, DISC-03)
-- [ ] 02-03-PLAN.md — Upsert/dedup with changelog, canary verification, statistical validation, scrape orchestrator, APScheduler, FastAPI endpoints (DISC-01, DISC-04, DISC-05)
-- [ ] 02-04-PLAN.md — Gap closure: fix parse_timeline call-signature bug, implement lead-time evaluation function (DISC-01, DISC-03)
+- [x] 02-01-PLAN.md — Dependencies, Pydantic validation models, DB schema extension (Prize, Sponsor, Timeline, Judging, ScrapeRun), Alembic migration (DISC-02, DISC-03, DISC-04, DISC-05)
+- [x] 02-02-PLAN.md — Devpost API client, Playwright browser manager, listing/detail scrapers, HTML parsers (prizes, sponsors, timeline, judging, metadata), snapshot storage (DISC-01, DISC-02, DISC-03)
+- [x] 02-03-PLAN.md — Upsert/dedup with changelog, canary verification, statistical validation, scrape orchestrator, APScheduler, FastAPI endpoints (DISC-01, DISC-04, DISC-05)
+- [x] 02-04-PLAN.md — Gap closure: fix parse_timeline call-signature bug, implement lead-time evaluation function (DISC-01, DISC-03)
 
 ### Phase 3: Intelligence & Strategy
 **Goal**: The system analyzes hackathons to identify which ones to enter, which prizes to target, and what winning projects look like
@@ -207,7 +207,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Infrastructure | 4/4 | Complete | 2026-03-12 |
-| 2. Discovery Engine | 3/4 | In Progress|  |
+| 2. Discovery Engine | 4/4 | Complete | 2026-03-12 |
 | 3. Intelligence & Strategy | 0/3 | Not started | - |
 | 4. Ideation & Project Planning | 0/3 | Not started | - |
 | 5. Code Generation Engine | 0/4 | Not started | - |
