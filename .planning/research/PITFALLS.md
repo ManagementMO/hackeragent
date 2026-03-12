@@ -91,7 +91,7 @@ Mistakes that cause rewrites, account bans, or fundamental system failure.
 
 ### Pitfall 4: Runaway Cloud Costs from Unmanaged Deployments
 
-**What goes wrong:** The system deploys projects to Vercel/Railway/Fly.io and never cleans them up. Each hackathon generates a deployed project. At volume (dozens per week), hosting costs spiral. Worse, some generated projects may have infinite loops, memory leaks, or unoptimized database queries that consume disproportionate resources. A single bad deployment can burn through a Railway credit balance overnight.
+**What goes wrong:** The system deploys projects to Vercel/Render/Fly.io and never cleans them up. Each hackathon generates a deployed project. At volume (dozens per week), hosting costs spiral. Worse, some generated projects may have infinite loops, memory leaks, or unoptimized database queries that consume disproportionate resources. A single bad deployment can burn through a Render credit balance overnight.
 
 **Why it happens:** Deployment is the easy part -- lifecycle management is hard. The system focuses on getting projects live but has no concept of when to tear them down. Judging periods vary. Some hackathons take months to announce winners. Meanwhile, the deployed app is running, potentially serving no traffic but still consuming compute/memory allocation.
 
@@ -103,7 +103,7 @@ Mistakes that cause rewrites, account bans, or fundamental system failure.
 
 **Prevention:**
 1. **Deployment lifecycle state machine**: Every deployment has states: PROVISIONING -> LIVE -> JUDGING_PERIOD -> DORMANT -> TERMINATED. Automatically move through states based on hackathon deadline + judging window.
-2. **Cost ceiling per project**: Set hard budget limits per deployment. Railway and Vercel both support spend limits. Configure them programmatically at deployment time.
+2. **Cost ceiling per project**: Set hard budget limits per deployment. Render and Vercel both support spend limits. Configure them programmatically at deployment time.
 3. **Auto-sleep after judging deadline**: Scale deployments to zero (or sleep them) once the hackathon submission deadline + 30 days passes. Most judging completes within 2-4 weeks.
 4. **Resource monitoring with kill switch**: Monitor each deployment's resource usage. If any single deployment exceeds a threshold (e.g., >512MB RAM, >50% CPU sustained), investigate and potentially terminate.
 5. **Static site preference**: When the hackathon does not require a backend, generate static sites (Next.js static export, Vite build). These cost nearly nothing to host on Vercel/Netlify.
@@ -338,7 +338,7 @@ Mistakes that cause rewrites, account bans, or fundamental system failure.
 - Training knowledge of web scraping brittleness patterns (Puppeteer/Playwright ecosystem)
 - Training knowledge of LLM code generation failure modes (from extensive use of Codex, GPT-4, Claude for code generation)
 - Training knowledge of browser automation anti-detection (stealth plugins, fingerprinting research)
-- Training knowledge of cloud deployment cost management (Vercel, Railway, Fly.io pricing models)
+- Training knowledge of cloud deployment cost management (Vercel, Render, Fly.io pricing models)
 - Training knowledge of TTS and programmatic video generation tools (FFmpeg, ElevenLabs, Azure TTS)
 - Training knowledge of Devpost submission format and hackathon ecosystem
 

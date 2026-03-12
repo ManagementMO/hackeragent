@@ -44,7 +44,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Deployment & Hosting
 
-- [ ] **DEPL-01**: System auto-deploys projects to live hosting (Vercel for frontend, Railway for backends) with working URLs
+- [ ] **DEPL-01**: System auto-deploys projects to live hosting (Vercel for frontend, Render for backends) with working URLs
 - [ ] **DEPL-02**: System creates public GitHub repositories with clean commit history and professional READMEs
 - [ ] **DEPL-03**: System injects environment variables and API keys securely at deploy time
 - [ ] **DEPL-04**: System manages deployment lifecycle (provision -> live -> judging -> dormant -> terminated)

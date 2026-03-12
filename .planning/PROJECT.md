@@ -21,7 +21,7 @@ The system autonomously produces and submits complete, competitive hackathon pro
 - [ ] Analyze recent winning projects to identify patterns (tech, presentation, sponsor alignment)
 - [ ] Generate project ideas optimized per-hackathon (novelty, sponsor fit, polish potential)
 - [ ] Build complete working software projects with adaptive tech stack
-- [ ] Auto-deploy projects to live hosting (Vercel, Railway, etc.) with working URLs
+- [ ] Auto-deploy projects to live hosting (Vercel, Render, etc.) with working URLs
 - [ ] Push projects to GitHub with professional READMEs and documentation
 - [ ] Generate AI demo videos (screen recordings + AI voiceover narration)
 - [ ] Compose full Devpost submission writeups (description, tech stack, challenges, etc.)
