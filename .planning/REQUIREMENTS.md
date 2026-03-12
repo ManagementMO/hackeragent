@@ -10,10 +10,10 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Discovery & Scraping
 
 - [ ] **DISC-01**: System continuously scrapes Devpost for open/upcoming online hackathons via headless browser
-- [ ] **DISC-02**: System extracts structured metadata from each hackathon (prizes, sponsors, deadlines, rules, judging criteria, required tech)
-- [ ] **DISC-03**: System tracks hackathon deadlines in UTC and triggers pipeline stages with sufficient lead time
-- [ ] **DISC-04**: System deduplicates hackathons and detects updates to previously scraped hackathons
-- [ ] **DISC-05**: System validates scraped data against a schema to detect Devpost UI drift or corrupt data
+- [x] **DISC-02**: System extracts structured metadata from each hackathon (prizes, sponsors, deadlines, rules, judging criteria, required tech)
+- [x] **DISC-03**: System tracks hackathon deadlines in UTC and triggers pipeline stages with sufficient lead time
+- [x] **DISC-04**: System deduplicates hackathons and detects updates to previously scraped hackathons
+- [x] **DISC-05**: System validates scraped data against a schema to detect Devpost UI drift or corrupt data
 
 ### Intelligence & Strategy
 
@@ -137,10 +137,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ORCH-04 | Phase 1: Foundation & Infrastructure | Complete |
 | LLM-01 | Phase 1: Foundation & Infrastructure | Complete |
 | DISC-01 | Phase 2: Discovery Engine | Pending |
-| DISC-02 | Phase 2: Discovery Engine | Pending |
-| DISC-03 | Phase 2: Discovery Engine | Pending |
-| DISC-04 | Phase 2: Discovery Engine | Pending |
-| DISC-05 | Phase 2: Discovery Engine | Pending |
+| DISC-02 | Phase 2: Discovery Engine | Complete |
+| DISC-03 | Phase 2: Discovery Engine | Complete |
+| DISC-04 | Phase 2: Discovery Engine | Complete |
+| DISC-05 | Phase 2: Discovery Engine | Complete |
 | INTL-01 | Phase 3: Intelligence & Strategy | Pending |
 | INTL-02 | Phase 3: Intelligence & Strategy | Pending |
 | INTL-03 | Phase 3: Intelligence & Strategy | Pending |
