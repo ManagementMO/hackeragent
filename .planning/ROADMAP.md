@@ -51,12 +51,13 @@ Plans:
   2. Running the scraper again deduplicates hackathons already in the database and detects updates to previously scraped entries
   3. Hackathon deadlines are tracked in UTC and the system identifies hackathons with sufficient remaining time to complete a pipeline
   4. Scraped data is validated against a defined schema, and malformed or incomplete entries are flagged rather than silently ingested
-**Plans**: 3 plans
+**Plans**: 4 plans
 
 Plans:
 - [ ] 02-01-PLAN.md — Dependencies, Pydantic validation models, DB schema extension (Prize, Sponsor, Timeline, Judging, ScrapeRun), Alembic migration (DISC-02, DISC-03, DISC-04, DISC-05)
 - [ ] 02-02-PLAN.md — Devpost API client, Playwright browser manager, listing/detail scrapers, HTML parsers (prizes, sponsors, timeline, judging, metadata), snapshot storage (DISC-01, DISC-02, DISC-03)
 - [ ] 02-03-PLAN.md — Upsert/dedup with changelog, canary verification, statistical validation, scrape orchestrator, APScheduler, FastAPI endpoints (DISC-01, DISC-04, DISC-05)
+- [ ] 02-04-PLAN.md — Gap closure: fix parse_timeline call-signature bug, implement lead-time evaluation function (DISC-01, DISC-03)
 
 ### Phase 3: Intelligence & Strategy
 **Goal**: The system analyzes hackathons to identify which ones to enter, which prizes to target, and what winning projects look like
@@ -206,7 +207,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Infrastructure | 4/4 | Complete | 2026-03-12 |
-| 2. Discovery Engine | 2/3 | In Progress|  |
+| 2. Discovery Engine | 3/4 | In Progress|  |
 | 3. Intelligence & Strategy | 0/3 | Not started | - |
 | 4. Ideation & Project Planning | 0/3 | Not started | - |
 | 5. Code Generation Engine | 0/4 | Not started | - |
