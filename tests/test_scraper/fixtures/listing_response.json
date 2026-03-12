@@ -1,0 +1,51 @@
+{
+  "hackathons": [
+    {
+      "id": 12345,
+      "title": "AI Innovation Challenge 2026",
+      "url": "https://ai-innovation-2026.devpost.com",
+      "displayed_location": {"icon": "globe", "location": "Online"},
+      "open_state": "open",
+      "thumbnail_url": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/003/001/001/ai-innovation.png",
+      "time_left_to_submission": "12 days left",
+      "submission_period_dates": "Jan 15 - Feb 28, 2026",
+      "themes": [{"id": 1, "name": "Artificial Intelligence"}, {"id": 2, "name": "Healthcare"}],
+      "prize_amount": "$10,000",
+      "prizes_counts": {"cash": 3, "other": 2},
+      "registrations_count": 500,
+      "featured": false,
+      "organization_name": "TechCorp",
+      "winners_announced": false,
+      "submission_gallery_url": "https://ai-innovation-2026.devpost.com/project-gallery",
+      "start_a_submission_url": "https://ai-innovation-2026.devpost.com/submit",
+      "invite_only": false,
+      "managed_by_devpost_badge": false
+    },
+    {
+      "id": 67890,
+      "title": "Green Tech Hackathon",
+      "url": "https://greentech-hack.devpost.com",
+      "displayed_location": {"icon": "globe", "location": "Online"},
+      "open_state": "open",
+      "thumbnail_url": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/003/002/002/greentech.png",
+      "time_left_to_submission": "25 days left",
+      "submission_period_dates": "Feb 01 - Mar 15, 2026",
+      "themes": [{"id": 3, "name": "Sustainability"}, {"id": 4, "name": "IoT"}],
+      "prize_amount": "$5,000",
+      "prizes_counts": {"cash": 2, "other": 1},
+      "registrations_count": 320,
+      "featured": true,
+      "organization_name": "EcoFoundation",
+      "winners_announced": false,
+      "submission_gallery_url": "https://greentech-hack.devpost.com/project-gallery",
+      "start_a_submission_url": "https://greentech-hack.devpost.com/submit",
+      "invite_only": false,
+      "managed_by_devpost_badge": true
+    }
+  ],
+  "meta": {
+    "total_count": 2,
+    "per_page": 9,
+    "fuzzy": false
+  }
+}
