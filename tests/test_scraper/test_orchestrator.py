@@ -579,6 +579,128 @@ class TestParseTimelineJsonLdThreading:
             mock_parse_timeline.assert_not_called()
 
 
+class TestOrchestratorDictThemes:
+    """Tests that orchestrator correctly handles dict-shaped themes from Devpost API."""
+
+    @pytest.mark.asyncio
+    async def test_orchestrator_coerces_dict_themes_to_strings(
+        self, db_session, mock_tab_soups
+    ):
+        """When listing themes are dicts, orchestrator should produce string themes."""
+        listing_with_dict_themes = [
+            {
+                "url": "https://dict-themes-hack.devpost.com",
+                "title": "Dict Themes Hack",
+                "themes": [
+                    {"id": 1, "name": "Artificial Intelligence"},
+                    {"id": 2, "name": "Healthcare"},
+                ],
+            },
+        ]
+
+        captured_hackathons = []
+        original_upsert = AsyncMock(
+            return_value=(MagicMock(), ["new_hackathon"])
+        )
+
+        async def capture_upsert(session, scraped):
+            captured_hackathons.append(scraped)
+            return (MagicMock(), ["new_hackathon"])
+
+        with (
+            patch(
+                "hackeragent.scraper.orchestrator.DevpostAPIClient"
+            ) as mock_client_cls,
+            patch(
+                "hackeragent.scraper.orchestrator.BrowserManager"
+            ) as mock_browser_cls,
+            patch(
+                "hackeragent.scraper.orchestrator.discover_hackathons",
+                new_callable=AsyncMock,
+                return_value=listing_with_dict_themes,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.scrape_hackathon_tabs",
+                new_callable=AsyncMock,
+                return_value=mock_tab_soups,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.extract_json_ld",
+                return_value=None,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_prizes",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_sponsors",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_timeline",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_judging_criteria",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.parse_metadata",
+                return_value={},
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.save_snapshot",
+                return_value="/tmp/snapshot.html",
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.verify_canaries",
+                return_value=(True, []),
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.validate_scrape_run",
+                return_value=[],
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator.upsert_hackathon",
+                side_effect=capture_upsert,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._get_session",
+                return_value=_async_context_manager(db_session),
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._try_advisory_lock",
+                new_callable=AsyncMock,
+                return_value=True,
+            ),
+            patch(
+                "hackeragent.scraper.orchestrator._release_advisory_lock",
+                new_callable=AsyncMock,
+            ),
+        ):
+            mock_client = AsyncMock()
+            mock_client_cls.return_value.__aenter__ = AsyncMock(
+                return_value=mock_client
+            )
+            mock_client_cls.return_value.__aexit__ = AsyncMock(return_value=False)
+
+            mock_page = AsyncMock()
+            mock_browser = AsyncMock()
+            mock_browser.new_page = AsyncMock(return_value=mock_page)
+            mock_browser_cls.return_value.__aenter__ = AsyncMock(
+                return_value=mock_browser
+            )
+            mock_browser_cls.return_value.__aexit__ = AsyncMock(return_value=False)
+
+            await run_scrape(trigger="test")
+
+            # Verify captured hackathon has string themes, not dicts
+            assert len(captured_hackathons) == 1
+            scraped = captured_hackathons[0]
+            assert scraped.themes == ["Artificial Intelligence", "Healthcare"]
+            assert all(isinstance(t, str) for t in scraped.themes)
+
+
 class _AsyncContextManager:
     """Helper to wrap a value as an async context manager."""
 

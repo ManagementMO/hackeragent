@@ -292,6 +292,60 @@ class TestDataQualityFlag:
         assert restored & DataQualityFlag.MISSING_SPONSORS
 
 
+class TestScrapedHackathonThemesCoercion:
+    """ScrapedHackathon themes field coercion: dict-shaped themes to strings."""
+
+    def test_themes_string_list_passthrough(self) -> None:
+        """list[str] themes should pass through unchanged."""
+        h = ScrapedHackathon(
+            devpost_url="https://devpost.com/hackathons/test",
+            title="Test",
+            themes=["AI", "Health"],
+        )
+        assert h.themes == ["AI", "Health"]
+
+    def test_themes_dict_list_coerced_to_strings(self) -> None:
+        """list[dict] themes (from Devpost API) should be coerced to list[str]."""
+        h = ScrapedHackathon(
+            devpost_url="https://devpost.com/hackathons/test",
+            title="Test",
+            themes=[
+                {"id": 6, "name": "ML/AI"},
+                {"id": 2, "name": "Health"},
+            ],
+        )
+        assert h.themes == ["ML/AI", "Health"]
+
+    def test_themes_empty_list_unchanged(self) -> None:
+        """Empty list should remain empty."""
+        h = ScrapedHackathon(
+            devpost_url="https://devpost.com/hackathons/test",
+            title="Test",
+            themes=[],
+        )
+        assert h.themes == []
+
+    def test_themes_dict_missing_name_key_fallback(self) -> None:
+        """Dict without 'name' key should fall back to str(item)."""
+        h = ScrapedHackathon(
+            devpost_url="https://devpost.com/hackathons/test",
+            title="Test",
+            themes=[{"id": 1}],
+        )
+        # Should not crash; should produce a string representation
+        assert len(h.themes) == 1
+        assert isinstance(h.themes[0], str)
+
+    def test_themes_mixed_str_and_dict(self) -> None:
+        """Mixed input of str and dict should be handled."""
+        h = ScrapedHackathon(
+            devpost_url="https://devpost.com/hackathons/test",
+            title="Test",
+            themes=["AI", {"id": 3, "name": "IoT"}],
+        )
+        assert h.themes == ["AI", "IoT"]
+
+
 class TestSelectorsModule:
     """Selectors module centralizes CSS selectors."""
 
