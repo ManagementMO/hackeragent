@@ -287,7 +287,11 @@ async def _process_hackathon(
         prize_amount_display=listing.get("prize_amount"),
         registrations_count=listing.get("registrations_count"),
         submission_count=listing.get("submission_count"),
-        themes=listing.get("themes", []),
+        themes=[
+            t["name"] if isinstance(t, dict) and "name" in t else
+            str(t) if isinstance(t, dict) else t
+            for t in listing.get("themes", [])
+        ],
         organization_name=listing.get("organization_name"),
         submission_period_dates=listing.get("submission_period_dates"),
         description_html=metadata.get("description_html"),

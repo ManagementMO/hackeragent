@@ -75,6 +75,25 @@ class ScrapedHackathon(BaseModel):
     registrations_count: int | None = None
     submission_count: int | None = None
     themes: list[str] = Field(default_factory=list)
+
+    @field_validator("themes", mode="before")
+    @classmethod
+    def coerce_theme_dicts_to_strings(cls, v: list) -> list[str]:
+        """Normalize themes input: Devpost API returns dicts like {"id": 6, "name": "ML/AI"}.
+
+        - str items pass through unchanged
+        - dict items with "name" key extract the name
+        - dict items without "name" fall back to str(item)
+        """
+        result: list[str] = []
+        for item in v:
+            if isinstance(item, str):
+                result.append(item)
+            elif isinstance(item, dict):
+                result.append(item.get("name") or str(item))
+            else:
+                result.append(str(item))
+        return result
     organization_name: str | None = None
     submission_period_dates: str | None = None
 
