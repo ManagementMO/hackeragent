@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node \"$HOME/.claude/get-shit-done/bin/gsd-tools.cjs\" commit \"docs: initialize project\" --files .planning/PROJECT.md)",
+      "Bash(node \"$HOME/.claude/get-shit-done/bin/gsd-tools.cjs\" commit \"chore: add project config\" --files .planning/config.json)",
+      "Bash(node \"$HOME/.claude/get-shit-done/bin/gsd-tools.cjs\" commit \"docs: complete project research\" --files .planning/research/ 2>&1)",
+      "Bash(node \"$HOME/.claude/get-shit-done/bin/gsd-tools.cjs\" commit \"docs: define v1 requirements\" --files .planning/REQUIREMENTS.md)",
+      "Bash(node \"$HOME/.claude/get-shit-done/bin/gsd-tools.cjs\" commit \"docs: create roadmap \\(10 phases\\)\" --files .planning/ROADMAP.md .planning/STATE.md .planning/REQUIREMENTS.md)",
+      "WebSearch",
+      "Bash(docker compose:*)",
+      "Bash(uv run:*)",
+      "Bash(docker exec:*)",
+      "Bash(node \"$HOME/.claude/get-shit-done/bin/gsd-tools.cjs\" commit \"test\\(01\\): complete UAT - 8 passed, 0 issues\" --files .planning/phases/01-foundation-infrastructure/01-UAT.md)",
+      "Bash(PGPASSWORD=postgres psql -h localhost -U postgres -d hackeragent -c \"SELECT version_num FROM alembic_version;\" 2>&1)",
+      "Bash(node \"$HOME/.claude/get-shit-done/bin/gsd-tools.cjs\" commit \"test\\(02\\): complete UAT - 5 passed, 2 issues\" --files .planning/phases/02-discovery-engine/02-UAT.md)",
+      "Bash(node \"$HOME/.claude/get-shit-done/bin/gsd-tools.cjs\" init plan-phase \"02\")",
+      "Bash(node \"$HOME/.claude/get-shit-done/bin/gsd-tools.cjs\" commit \"docs\\(02\\): create UAT gap closure plan 02-05\" --files .planning/phases/02-discovery-engine/02-05-PLAN.md .planning/ROADMAP.md)",
+      "mcp__filesystem__directory_tree"
+    ]
+  }
+}
